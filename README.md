@@ -17,7 +17,7 @@
 | [NVIDIA CUDA Programming Guide](https://github.com/Seanium/cuda-programming-guide-cn) | [精学](https://seanium.github.io/cuda-programming-guide-cn/guide/) · [译文](https://seanium.github.io/cuda-programming-guide-cn/) | SIMT/Tile 模型、Streams/Graphs、Unified Memory、TMA、PDL、Green Contexts、CLC、VMM 与内存/执行模型 |
 | [Triton & Gluon Tutorials](https://github.com/Seanium/triton-tutorials-cn) | [精学](https://seanium.github.io/triton-tutorials-cn/guide/) · [译文](https://seanium.github.io/triton-tutorials-cn/) | Vector Add、Fused Softmax、L2 Swizzle GEMM、FlashAttention，以及 Gluon 的 TMA、WGMMA、tcgen05 与 2-CTA |
 | [siboehm / SGEMM_CUDA](https://github.com/Seanium/sgemm-cuda-cn) | [精学](https://seanium.github.io/sgemm-cuda-cn/guide/) · [译文](https://seanium.github.io/sgemm-cuda-cn/) | CUDA SGEMM 调优：合并访存、Shared Memory 分块、寄存器分块、float4 向量化与 Warptiling |
-| [GPU MODE Lectures](https://github.com/Seanium/gpu-mode-lectures-cn) | [精学](https://seanium.github.io/gpu-mode-lectures-cn/guide/) · [译文](https://seanium.github.io/gpu-mode-lectures-cn/) | PyTorch Profiler、CUDA/Triton 访存调优、FlashAttention、量化内核与 `torch.compile` |
+| [GPU MODE Lectures](https://github.com/Seanium/gpu-mode-lectures-cn) | [精学](https://seanium.github.io/gpu-mode-lectures-cn/guide/) · [译文](https://seanium.github.io/gpu-mode-lectures-cn/) | CUDA 性能调优、FlashAttention/FA3/Ring Attention、Triton/Gluon/CuTe/SASS、量化与数值学、NCCL/Iris、ThunderKittens/Mirage/Lean PTX |
 | [MLC 2026: Modern GPU](https://github.com/Seanium/mlc-modern-gpu-cn) | [精学](https://seanium.github.io/mlc-modern-gpu-cn/guide/) · [译文](https://seanium.github.io/mlc-modern-gpu-cn/) | Blackwell 架构、TIRx 编译降级、TMA/TMEM、Warp Specialization、2-CTA GEMM 与 FlashAttention-4 |
 
 ## 03 · 框架内核、编译与高效 AI
