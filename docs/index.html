@@ -18,10 +18,6 @@
       --line-strong: #d4d4d8;
       --accent: #2563eb;
       --accent-soft: rgba(37, 99, 235, 0.08);
-      --done: #15803d;
-      --done-soft: rgba(21, 128, 61, 0.10);
-      --reading: #b45309;
-      --reading-soft: rgba(180, 83, 9, 0.10);
       --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -38,10 +34,6 @@
       --line-strong: #3f3f46;
       --accent: #60a5fa;
       --accent-soft: rgba(96, 165, 250, 0.13);
-      --done: #4ade80;
-      --done-soft: rgba(74, 222, 128, 0.14);
-      --reading: #fbbf24;
-      --reading-soft: rgba(251, 191, 36, 0.14);
     }
 
     * { box-sizing: border-box; }
@@ -95,34 +87,29 @@
     .top-right {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
-      font-size: 0.82rem;
-      color: var(--ink-3);
+      gap: 0.35rem;
     }
-    .progress-inline {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
-    }
-    .top-link, .theme-btn {
-      background: none;
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
       border: none;
-      padding: 0.25rem 0.45rem;
-      border-radius: 6px;
+      border-radius: 7px;
+      background: transparent;
       color: var(--ink-3);
-      font: inherit;
-      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      justify-content: center;
       transition: color 0.15s, background-color 0.15s;
     }
-    .top-link:hover, .theme-btn:hover {
+    .icon-btn:hover {
       color: var(--ink);
       background: var(--bg-hover);
     }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
 
     /* Main Shell */
     .shell {
@@ -286,56 +273,13 @@
     }
 
     .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
       font-family: var(--mono);
       font-size: 0.72rem;
       color: var(--ink-4);
-    }
-    .card-meta-left {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-width: 0;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
     }
-
-    .state-toggle {
-      flex-shrink: 0;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-4);
-      font-family: var(--sans);
-      font-size: 0.73rem;
-      padding: 0.12rem 0.45rem;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: all 0.14s;
-    }
-    .state-toggle:hover { background: var(--bg-hover); color: var(--ink-2); }
-    .state-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--line-strong);
-    }
-    .state-toggle[data-state="reading"] {
-      color: var(--reading);
-      background: var(--reading-soft);
-    }
-    .state-toggle[data-state="reading"] .state-dot { background: var(--reading); }
-    .state-toggle[data-state="done"] {
-      color: var(--done);
-      background: var(--done-soft);
-    }
-    .state-toggle[data-state="done"] .state-dot { background: var(--done); }
 
     .card-title {
       margin: 0;
@@ -430,9 +374,13 @@
         <span>AI Infra 学习索引</span>
       </a>
       <div class="top-right">
-        <span class="progress-inline" id="progressStat" title="点击卡片右上角可记录本地学习状态">0 / 19</span>
-        <a class="top-link" href="https://github.com/Seanium/ai-infra-learning-hub" target="_blank" rel="noopener">GitHub</a>
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="切换主题">深色</button>
+        <a class="icon-btn" href="https://github.com/Seanium/ai-infra-learning-hub" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换主题" title="切换主题">
+          <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 1 1 6.4 2.5a4.5 4.5 0 0 0 7.1 7.1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -463,7 +411,7 @@
   </main>
 
   <footer>
-    <span>学习进度仅保存在当前浏览器本地 <code>localStorage</code></span>
+    <span>AI Infra 学习索引 · 19 站</span>
     <a href="https://github.com/Seanium" target="_blank" rel="noopener">github.com/Seanium</a>
   </footer>
 
@@ -669,13 +617,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'ai_infra_hub_progress_v1';
     const THEME_KEY = 'ai_infra_hub_theme';
-    const ORDER = ['todo', 'reading', 'done'];
-    const LABEL = { todo: '未读', reading: '在学', done: '完成' };
-
-    let progress = {};
-    try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
     let activeDomain = 'all';
     let query = '';
 
@@ -686,7 +628,9 @@
       document.documentElement.setAttribute('data-theme', saved || (preferDark ? 'dark' : 'light'));
       const btn = document.getElementById('themeToggle');
       const sync = () => {
-        btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '浅色' : '深色';
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.title = isDark ? '切换为浅色' : '切换为深色';
+        btn.setAttribute('aria-label', btn.title);
       };
       sync();
       btn.addEventListener('click', () => {
@@ -696,13 +640,6 @@
         sync();
       });
     })();
-
-    function updateProgress() {
-      const done = SITES.filter(s => progress[s.id] === 'done').length;
-      const reading = SITES.filter(s => progress[s.id] === 'reading').length;
-      const el = document.getElementById('progressStat');
-      el.textContent = reading > 0 ? `${done}/${SITES.length} · ${reading} 在学` : `${done} / ${SITES.length}`;
-    }
 
     function syncTabs() {
       document.querySelectorAll('#domainTabs .tab').forEach(t => {
@@ -728,16 +665,9 @@
       root.innerHTML = GROUPS.map(g => {
         const items = filtered.filter(s => s.group === g.id);
         if (!items.length) return '';
-        const cards = items.map(s => {
-          const st = progress[s.id] || 'todo';
-          return `
+        const cards = items.map(s => `
             <article class="card" id="site-${s.id}">
-              <div class="card-meta">
-                <span class="card-meta-left"><span>${s.meta}</span></span>
-                <button type="button" class="state-toggle" data-id="${s.id}" data-state="${st}" title="点击切换学习状态">
-                  <span class="state-dot"></span><span>${LABEL[st]}</span>
-                </button>
-              </div>
+              <div class="card-meta">${s.meta}</div>
               <h3 class="card-title">${s.title}</h3>
               <p class="card-desc">${s.desc}</p>
               <div class="card-foot">
@@ -748,8 +678,7 @@
                 <a class="link-repo" href="${s.repo}" target="_blank" rel="noopener">GitHub</a>
               </div>
             </article>
-          `;
-        }).join('');
+          `).join('');
 
         return `
           <section class="group">
@@ -761,20 +690,6 @@
           </section>
         `;
       }).join('');
-
-      root.querySelectorAll('.state-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.id;
-          const cur = progress[id] || 'todo';
-          const next = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
-          if (next === 'todo') delete progress[id];
-          else progress[id] = next;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch {}
-          updateProgress();
-          btn.dataset.state = next;
-          btn.querySelector('span:last-child').textContent = LABEL[next];
-        });
-      });
     }
 
     document.querySelectorAll('#domainTabs .tab').forEach(tab => {
@@ -790,7 +705,6 @@
       renderCatalog();
     });
 
-    updateProgress();
     renderCatalog();
   </script>
 </body>
