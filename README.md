@@ -37,6 +37,7 @@
 | [The Ultra-Scale Playbook](https://github.com/Seanium/ultrascale-playbook-cn) | [精学](https://seanium.github.io/ultrascale-playbook-cn/guide/) · [译文](https://seanium.github.io/ultrascale-playbook-cn/) | Hugging Face 基于大规模实测编写的 GPU 分布式训练手册，剖析多维并行策略权衡。涵盖：显存账本、DP/ZeRO-1/2/3、张量并行 TP、序列/上下文并行 SP/CP、1F1B 流水线与 MoE 专家并行。 |
 | [The Smol Training Playbook](https://github.com/Seanium/smol-training-playbook-cn) | [精学](https://seanium.github.io/smol-training-playbook-cn/guide/) · [译文](https://seanium.github.io/smol-training-playbook-cn/) | 基于 SmolLM3 完整研发过程总结的大模型训练日志，复盘消融、数据与后训练一线经验。涵盖：架构消融、预训练数据配方与退火、长上下文扩展、SFT/DPO/GRPO 后训练实践。 |
 | [Stanford CS336](https://github.com/Seanium/stanford-cs336-2026-cn) | [精学](https://seanium.github.io/stanford-cs336-2026-cn/guide/) · [译文](https://seanium.github.io/stanford-cs336-2026-cn/) | 斯坦福从零构建大语言模型全栈课程，强调亲手实现组件与真实预算下的缩放律验证。涵盖：BPE 分词、Transformer 与优化器、GPU 内核与分布式训练、Chinchilla/muP 缩放律、数据工程与 RLVR/GRPO 对齐。 |
+| [CMU 11-868 LLM Systems](https://github.com/Seanium/cmu-11868-2026-cn) | [精学](https://seanium.github.io/cmu-11868-2026-cn/guide/) · [译文](https://seanium.github.io/cmu-11868-2026-cn/) | CMU 大模型系统研究生课，基于 MiniTorch CUDA 扩展与 TPU 实践贯通训练与推理全栈。涵盖：CUDA 融合核、JAX/XLA/Pallas、DDP/TP/PP/MoE/ZeRO、GPTQ/LoRA、FlashAttention、PagedAttention、SGLang、DistServe、LMCache 与 Mooncake。 |
 
 ## 05 · 大模型推理引擎
 
