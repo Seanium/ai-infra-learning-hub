@@ -47,11 +47,3 @@
 | [Nano-vLLM → vLLM V1](https://github.com/Seanium/nano-vllm-interactive) | 10 页 | [精学](https://seanium.github.io/nano-vllm-interactive/) | 逐行剖析 1,200 行极简推理引擎，对照 vLLM V1 调度、PagedAttention 与前缀缓存 |
 | [Zero-to-SGLang](https://github.com/Seanium/zero-to-sglang-interactive) | 13 页 | [精学](https://seanium.github.io/zero-to-sglang-interactive/) | 结合 `zero-to-sglang` 与 `mini-sglang` 源码拆解 RadixAttention、零开销调度与 CUDA Graphs |
 | [Stanford CS349D](https://github.com/Seanium/stanford-cs349d-interactive) | 11 页 | [精学](https://seanium.github.io/stanford-cs349d-interactive/) | Spring 2026：KV Cache 管理、PD 分离、投机解码、MoE 推理与大规模 SLO 调度 |
-
-## 参考学习顺序
-
-- **体系结构主线**：CS149 → CMU 15-418 → How To Scale Your Model → Harvard MLSysBook
-- **GPU 内核主线**：GPU & Triton Puzzles → CUDA Programming Guide → SGEMM_CUDA → Triton & Gluon Tutorials → GPU MODE → MLC 2026
-- **框架与编译主线**：CMU DLSys → MLC Classic → MIT 6.5940 → MLC 2026
-- **大规模训练主线**：How To Scale Your Model → Ultra-Scale Playbook → Stanford CS336 → Smol Training Playbook
-- **推理引擎主线**：Nano-vLLM → Zero-to-SGLang → Stanford CS349D → MIT 6.5940

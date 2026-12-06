@@ -167,7 +167,7 @@
       padding: 0.85rem 0;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      margin-bottom: 1.1rem;
+      margin-bottom: 2.25rem;
     }
     .tabs {
       display: flex;
@@ -230,83 +230,6 @@
       pointer-events: none;
     }
 
-    /* Minimal Roadmap Strip */
-    .tracks-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem 0.65rem;
-      margin-bottom: 2.25rem;
-      font-size: 0.81rem;
-    }
-    .tracks-label {
-      color: var(--ink-4);
-      font-size: 0.76rem;
-      font-family: var(--mono);
-      margin-right: 0.15rem;
-    }
-    .track-btn {
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink-3);
-      font: inherit;
-      font-size: 0.79rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.14s;
-    }
-    .track-btn:hover { color: var(--ink); border-color: var(--line-strong); }
-    .track-btn.active {
-      color: var(--accent);
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-      background: var(--accent-soft);
-      font-weight: 600;
-    }
-    .track-clear {
-      border: none;
-      background: none;
-      color: var(--ink-4);
-      font: inherit;
-      font-size: 0.77rem;
-      cursor: pointer;
-      padding: 0.2rem 0.35rem;
-    }
-    .track-clear:hover { color: var(--ink); }
-
-    .track-banner {
-      display: none;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      padding: 0.75rem 0.95rem;
-      margin: -1.35rem 0 2.1rem;
-      background: var(--bg-subtle);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      font-size: 0.82rem;
-    }
-    .track-banner.open { display: flex; }
-    .track-step {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--ink-2);
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      transition: border-color 0.14s, color 0.14s;
-    }
-    .track-step:hover { border-color: var(--accent); color: var(--accent); }
-    .track-step-n {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .track-sep { color: var(--ink-4); font-size: 0.76rem; }
-
     /* Sections */
     .group {
       margin-bottom: 2.8rem;
@@ -361,9 +284,6 @@
       border-color: var(--line-strong);
       background: var(--bg-subtle);
     }
-    .card.in-track {
-      border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-    }
 
     .card-meta {
       display: flex;
@@ -382,13 +302,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-    .step-tag {
-      color: var(--accent);
-      background: var(--accent-soft);
-      font-weight: 700;
-      padding: 0.06rem 0.4rem;
-      border-radius: 4px;
     }
 
     .state-toggle {
@@ -528,7 +441,7 @@
     <section class="masthead">
       <div class="masthead-kicker">19 SITES · 650+ CHAPTERS · DUAL-EDITION &amp; INTERACTIVE</div>
       <h1>AI 基础设施与并行系统学习索引</h1>
-      <p>覆盖并行计算机体系结构、GPU 内核编程、深度学习框架与编译栈、大规模预训练与推理引擎。点击下方领域或路线按需筛选，双版本站点均提供精学版与完整译文版。</p>
+      <p>覆盖并行计算机体系结构、GPU 内核编程、深度学习框架与编译栈、大规模预训练与推理引擎。可按领域或关键词快速筛选，双版本站点均提供精学版与完整译文版。</p>
     </section>
 
     <section class="controls" aria-label="领域筛选与搜索">
@@ -545,9 +458,6 @@
         <input type="search" id="searchInput" class="search-input" placeholder="筛选课程、主题或硬件..." />
       </div>
     </section>
-
-    <section class="tracks-bar" id="tracksBar" aria-label="参考学习路线"></section>
-    <div class="track-banner" id="trackBanner"></div>
 
     <div id="catalog"></div>
   </main>
@@ -759,14 +669,6 @@
       }
     ];
 
-    const TRACKS = [
-      { id: 'arch',      label: '体系结构主线', steps: ['stanford-cs149-cn', 'cmu-15418-2026-cn', 'scaling-book-cn', 'harvard-mlsysbook-cn'] },
-      { id: 'kernel',    label: 'GPU 内核主线', steps: ['gpu-triton-puzzles-interactive', 'cuda-programming-guide-cn', 'sgemm-cuda-cn', 'triton-tutorials-cn', 'gpu-mode-lectures-cn', 'mlc-modern-gpu-cn'] },
-      { id: 'compiler',  label: '框架与编译主线', steps: ['cmu-dlsys-2026-cn', 'mlc-book-cn', 'mit-65940-2026-cn', 'mlc-modern-gpu-cn'] },
-      { id: 'training',  label: '大规模训练主线', steps: ['scaling-book-cn', 'ultrascale-playbook-cn', 'stanford-cs336-2026-cn', 'smol-training-playbook-cn'] },
-      { id: 'inference', label: '推理引擎主线', steps: ['nano-vllm-interactive', 'zero-to-sglang-interactive', 'stanford-cs349d-interactive', 'mit-65940-2026-cn'] }
-    ];
-
     const STORAGE_KEY = 'ai_infra_hub_progress_v1';
     const THEME_KEY = 'ai_infra_hub_theme';
     const ORDER = ['todo', 'reading', 'done'];
@@ -775,7 +677,6 @@
     let progress = {};
     try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
     let activeDomain = 'all';
-    let activeTrack = null;
     let query = '';
 
     // Theme
@@ -803,49 +704,6 @@
       el.textContent = reading > 0 ? `${done}/${SITES.length} · ${reading} 在学` : `${done} / ${SITES.length}`;
     }
 
-    function renderTracks() {
-      const bar = document.getElementById('tracksBar');
-      const banner = document.getElementById('trackBanner');
-      bar.innerHTML = `<span class="tracks-label">路线</span>` +
-        TRACKS.map(t => `<button type="button" class="track-btn ${activeTrack === t.id ? 'active' : ''}" data-track="${t.id}">${t.label}</button>`).join('') +
-        (activeTrack ? `<button type="button" class="track-clear" data-clear>重置</button>` : '');
-
-      bar.querySelectorAll('[data-track]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.track;
-          activeTrack = activeTrack === id ? null : id;
-          if (activeTrack) {
-            activeDomain = 'all';
-            syncTabs();
-          }
-          renderTracks();
-          renderCatalog();
-        });
-      });
-      const clearBtn = bar.querySelector('[data-clear]');
-      if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
-          activeTrack = null;
-          renderTracks();
-          renderCatalog();
-        });
-      }
-
-      const cur = TRACKS.find(t => t.id === activeTrack);
-      if (!cur) {
-        banner.classList.remove('open');
-        banner.innerHTML = '';
-        return;
-      }
-      banner.classList.add('open');
-      banner.innerHTML = cur.steps.map((sid, i) => {
-        const site = SITES.find(s => s.id === sid);
-        const shortName = site ? site.title.replace(/:.*$/, '') : sid;
-        return `<a class="track-step" href="#site-${sid}"><span class="track-step-n">${i + 1}</span><span>${shortName}</span></a>` +
-          (i < cur.steps.length - 1 ? '<span class="track-sep">→</span>' : '');
-      }).join('');
-    }
-
     function syncTabs() {
       document.querySelectorAll('#domainTabs .tab').forEach(t => {
         t.classList.toggle('active', t.dataset.domain === activeDomain);
@@ -855,9 +713,6 @@
     function renderCatalog() {
       const root = document.getElementById('catalog');
       const q = query.trim().toLowerCase();
-      const curTrack = TRACKS.find(t => t.id === activeTrack);
-      const stepMap = new Map();
-      if (curTrack) curTrack.steps.forEach((id, i) => stepMap.set(id, i + 1));
 
       const filtered = SITES.filter(s => {
         if (activeDomain !== 'all' && s.group !== activeDomain) return false;
@@ -875,14 +730,10 @@
         if (!items.length) return '';
         const cards = items.map(s => {
           const st = progress[s.id] || 'todo';
-          const step = stepMap.get(s.id);
           return `
-            <article class="card ${step ? 'in-track' : ''}" id="site-${s.id}">
+            <article class="card" id="site-${s.id}">
               <div class="card-meta">
-                <span class="card-meta-left">
-                  ${step ? `<span class="step-tag">STEP ${step}</span>` : ''}
-                  <span>${s.meta}</span>
-                </span>
+                <span class="card-meta-left"><span>${s.meta}</span></span>
                 <button type="button" class="state-toggle" data-id="${s.id}" data-state="${st}" title="点击切换学习状态">
                   <span class="state-dot"></span><span>${LABEL[st]}</span>
                 </button>
@@ -940,7 +791,6 @@
     });
 
     updateProgress();
-    renderTracks();
     renderCatalog();
   </script>
 </body>
