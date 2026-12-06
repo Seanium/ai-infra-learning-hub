@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Infra 学习索引</title>
-  <meta name="description" content="19 个面向 AI 基础设施与并行系统的中文开源学习站索引，涵盖并行体系结构、GPU 内核、ML 编译、大规模训练与推理引擎。" />
+  <meta name="description" content="面向 AI 基础设施与并行系统的中文开源学习站索引，涵盖并行体系结构、GPU 内核、ML 编译、大规模训练与推理引擎。" />
   <style>
     :root {
       --bg: #ffffff;
@@ -387,19 +387,19 @@
 
   <main class="shell">
     <section class="masthead">
-      <div class="masthead-kicker">19 SITES · 650+ CHAPTERS · DUAL-EDITION &amp; INTERACTIVE</div>
+      <div class="masthead-kicker">AI INFRASTRUCTURE · PARALLEL SYSTEMS</div>
       <h1>AI 基础设施与并行系统学习索引</h1>
       <p>覆盖并行计算机体系结构、GPU 内核编程、深度学习框架与编译栈、大规模预训练与推理引擎。可按领域或关键词快速筛选，双版本站点均提供精学版与完整译文版。</p>
     </section>
 
     <section class="controls" aria-label="领域筛选与搜索">
       <div class="tabs" id="domainTabs">
-        <button type="button" class="tab active" data-domain="all">全部<span class="tab-count">19</span></button>
-        <button type="button" class="tab" data-domain="arch">体系结构<span class="tab-count">2</span></button>
-        <button type="button" class="tab" data-domain="gpu">GPU 内核<span class="tab-count">6</span></button>
-        <button type="button" class="tab" data-domain="compiler">框架与编译<span class="tab-count">4</span></button>
-        <button type="button" class="tab" data-domain="training">预训练与扩展<span class="tab-count">4</span></button>
-        <button type="button" class="tab" data-domain="inference">推理引擎<span class="tab-count">3</span></button>
+        <button type="button" class="tab active" data-domain="all">全部<span class="tab-count"></span></button>
+        <button type="button" class="tab" data-domain="arch">体系结构<span class="tab-count"></span></button>
+        <button type="button" class="tab" data-domain="gpu">GPU 内核<span class="tab-count"></span></button>
+        <button type="button" class="tab" data-domain="compiler">框架与编译<span class="tab-count"></span></button>
+        <button type="button" class="tab" data-domain="training">预训练与扩展<span class="tab-count"></span></button>
+        <button type="button" class="tab" data-domain="inference">推理引擎<span class="tab-count"></span></button>
       </div>
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg>
@@ -411,7 +411,7 @@
   </main>
 
   <footer>
-    <span>AI Infra 学习索引 · 19 站</span>
+    <span>AI Infra 学习索引</span>
     <a href="https://github.com/Seanium" target="_blank" rel="noopener">github.com/Seanium</a>
   </footer>
 
@@ -693,8 +693,13 @@
     }
 
     document.querySelectorAll('#domainTabs .tab').forEach(tab => {
+      const dom = tab.dataset.domain;
+      const countEl = tab.querySelector('.tab-count');
+      if (countEl) {
+        countEl.textContent = dom === 'all' ? SITES.length : SITES.filter(s => s.group === dom).length;
+      }
       tab.addEventListener('click', () => {
-        activeDomain = tab.dataset.domain;
+        activeDomain = dom;
         syncTabs();
         renderCatalog();
       });
