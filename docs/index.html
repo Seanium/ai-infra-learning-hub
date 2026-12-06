@@ -389,7 +389,7 @@
 
     const SITES = [
       {
-        id: 'stanford-cs149-cn', group: 'arch',
+        id: 'stanford-cs149-cn', group: 'arch', groups: ['arch', 'gpu'],
         title: 'Stanford CS149: Parallel Computing',
         meta: 'Stanford · Fall 2025/2026',
         intro: '斯坦福经典并行计算本科核心课（Kayvon Fatahalian 主讲），从现代多核与 GPU 硬件执行模型出发，训练编写高性能并行程序与系统分析能力。',
@@ -400,7 +400,7 @@
         kw: 'simd ispc cuda trainium2 nki mesi tm lock-free'
       },
       {
-        id: 'cmu-15418-2026-cn', group: 'arch',
+        id: 'cmu-15418-2026-cn', group: 'arch', groups: ['arch', 'gpu'],
         title: 'CMU 15-418 / 15-618: Parallel Computer Architecture',
         meta: 'CMU · Fall 2026',
         intro: '卡内基梅隆并行体系结构与编程名课，与 CS149 同源但更深入多核微架构、互连网络、缓存一致性协议与并发同步底层实现。',
@@ -455,7 +455,7 @@
         kw: 'cuda sgemm gemm warptiling bank conflict float4 cublas double buffering'
       },
       {
-        id: 'gpu-mode-lectures-cn', group: 'gpu',
+        id: 'gpu-mode-lectures-cn', group: 'gpu', groups: ['gpu', 'inference'],
         title: 'GPU MODE Lectures',
         meta: 'GPU MODE',
         intro: '全球最活跃的 GPU 性能工程开源社区系列专题讲座，由一线算子库与框架核心作者直讲前沿 Kernel 工程、硬件微架构与新 DSL。',
@@ -499,7 +499,7 @@
         kw: 'tvm relax tensorir compiler schedule graph fusion'
       },
       {
-        id: 'mit-65940-2026-cn', group: 'compiler',
+        id: 'mit-65940-2026-cn', group: 'compiler', groups: ['compiler', 'inference'],
         title: 'MIT 6.5940: TinyML & Efficient AI Computing',
         meta: 'MIT HAN Lab · Fall 2026',
         intro: 'MIT 韩松教授团队主讲的高效 AI 计算课程，系统覆盖从边缘端到云端大模型的全栈压缩、量化与软硬件协同加速技术。',
@@ -510,7 +510,7 @@
         kw: 'pruning quantization awq smoothquant qserve nas ofa mcunet streamingllm svdquant'
       },
       {
-        id: 'harvard-mlsysbook-cn', group: 'compiler',
+        id: 'harvard-mlsysbook-cn', group: 'compiler', groups: ['compiler', 'arch', 'training', 'inference'],
         title: 'Harvard CS249r / MLSysBook',
         meta: 'Harvard',
         intro: '哈佛 Vijay Janapa Reddi 教授编写的开源机器学习系统全景教材，以全栈工程视角贯穿底层芯片、软件栈、数据流水线到生产运维。',
@@ -521,7 +521,7 @@
         kw: 'mlsys book hardware compiler data mlops serving'
       },
       {
-        id: 'scaling-book-cn', group: 'training',
+        id: 'scaling-book-cn', group: 'training', groups: ['training', 'inference'],
         title: 'Google DeepMind: How To Scale Your Model',
         meta: 'Google DeepMind',
         intro: 'Google DeepMind 工程团队撰写的开源扩展指南，用第一性原理的 Roofline 与通信数学模型，系统拆解超大规模集群上的训练与推理瓶颈。',
@@ -543,7 +543,7 @@
         kw: '5d parallelism zero fsdp tp pp cp ep 1f1b moe'
       },
       {
-        id: 'smol-training-playbook-cn', group: 'training',
+        id: 'smol-training-playbook-cn', group: 'training', groups: ['training', 'inference'],
         title: 'Hugging Face: The Smol Training Playbook',
         meta: 'Hugging Face · SmolLM3',
         intro: '基于 SmolLM3 完整研发过程总结的大模型实战训练日志，毫无保留地复盘了从消融实验、数据配比到多阶段后训练的真实踩坑经验。',
@@ -554,7 +554,7 @@
         kw: 'smollm3 pretraining data sft dpo grpo ablation'
       },
       {
-        id: 'stanford-cs336-2026-cn', group: 'training',
+        id: 'stanford-cs336-2026-cn', group: 'training', groups: ['training', 'gpu', 'inference'],
         title: 'Stanford CS336: Language Modeling from Scratch',
         meta: 'Stanford · Spring 2026',
         intro: '斯坦福全栈大语言模型构建课程（Percy Liang 等主讲），强调亲手实现底层组件与真实算力预算下的缩放律验证，打通训练全链路。',
@@ -632,8 +632,9 @@
       const root = document.getElementById('catalog');
       const q = query.trim().toLowerCase();
 
+      const siteGroups = s => s.groups || [s.group];
       const filtered = SITES.filter(s => {
-        if (activeDomain !== 'all' && s.group !== activeDomain) return false;
+        if (activeDomain !== 'all' && !siteGroups(s).includes(activeDomain)) return false;
         if (!q) return true;
         return `${s.title} ${s.meta} ${s.intro} ${s.topics} ${s.kw} ${s.id}`.toLowerCase().includes(q);
       });
@@ -643,8 +644,9 @@
         return;
       }
 
-      root.innerHTML = GROUPS.map(g => {
-        const items = filtered.filter(s => s.group === g.id);
+      const activeGroups = activeDomain === 'all' ? GROUPS : GROUPS.filter(g => g.id === activeDomain);
+      root.innerHTML = activeGroups.map(g => {
+        const items = filtered.filter(s => activeDomain === 'all' ? s.group === g.id : siteGroups(s).includes(g.id));
         if (!items.length) return '';
         const cards = items.map(s => `
           <article class="card" id="site-${s.id}">
