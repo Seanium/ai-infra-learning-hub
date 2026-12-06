@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Infra 学习索引</title>
-  <meta name="description" content="面向 AI 基础设施与并行系统的中文开源学习站索引，涵盖并行体系结构、GPU 内核、ML 编译、大规模训练与推理引擎。" />
+  <meta name="description" content="AI 基础设施与并行系统中文学习索引" />
   <style>
     :root {
       --bg: #ffffff;
@@ -17,7 +17,6 @@
       --line: #e4e4e7;
       --line-strong: #d4d4d8;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.08);
       --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -33,7 +32,6 @@
       --line: #27272a;
       --line-strong: #3f3f46;
       --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.13);
     }
 
     * { box-sizing: border-box; }
@@ -62,7 +60,7 @@
     .topbar-inner {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 0.72rem 1.5rem;
+      padding: 0.7rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -115,33 +113,15 @@
     .shell {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 3.2rem 1.5rem 5rem;
+      padding: 2.4rem 1.5rem 4.5rem;
     }
 
-    /* Editorial Masthead */
-    .masthead {
-      margin-bottom: 2.5rem;
-    }
-    .masthead-kicker {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--ink-3);
-      letter-spacing: 0.04em;
-      margin-bottom: 0.65rem;
-    }
-    .masthead h1 {
-      margin: 0 0 0.7rem;
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    .page-title {
+      margin: 0 0 1.6rem;
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.18;
-    }
-    .masthead p {
-      margin: 0;
-      max-width: 660px;
-      color: var(--ink-2);
-      font-size: 0.96rem;
-      line-height: 1.65;
+      line-height: 1.2;
     }
 
     /* Controls Bar */
@@ -151,10 +131,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.9rem;
-      padding: 0.85rem 0;
+      padding: 0.78rem 0;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.2rem;
     }
     .tabs {
       display: flex;
@@ -166,9 +146,9 @@
       background: transparent;
       color: var(--ink-3);
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 500;
-      padding: 0.36rem 0.68rem;
+      padding: 0.36rem 0.72rem;
       border-radius: 6px;
       cursor: pointer;
       transition: color 0.14s, background-color 0.14s;
@@ -179,21 +159,15 @@
       background: var(--bg-hover);
       font-weight: 600;
     }
-    .tab-count {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--ink-4);
-      margin-left: 0.22rem;
-    }
 
     .search-wrap {
       position: relative;
-      flex: 0 1 240px;
-      min-width: 190px;
+      flex: 0 1 220px;
+      min-width: 180px;
     }
     .search-input {
       width: 100%;
-      padding: 0.4rem 0.65rem 0.4rem 1.9rem;
+      padding: 0.38rem 0.65rem 0.38rem 1.85rem;
       border: 1px solid var(--line);
       border-radius: 7px;
       background: var(--bg-subtle);
@@ -210,7 +184,7 @@
     .search-input::placeholder { color: var(--ink-4); }
     .search-icon {
       position: absolute;
-      left: 0.62rem;
+      left: 0.6rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--ink-4);
@@ -219,20 +193,16 @@
 
     /* Sections */
     .group {
-      margin-bottom: 2.8rem;
+      margin-bottom: 2.6rem;
     }
     .group-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.55rem;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--line);
     }
     .group-title {
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 650;
       letter-spacing: -0.01em;
       display: flex;
@@ -245,12 +215,8 @@
       font-weight: 600;
       color: var(--ink-4);
     }
-    .group-sub {
-      font-size: 0.8rem;
-      color: var(--ink-3);
-    }
 
-    /* Two-column editorial grid */
+    /* Two-column grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -261,10 +227,10 @@
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 1.1rem 1.2rem 1rem;
+      padding: 1.05rem 1.2rem 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .card:hover {
@@ -280,10 +246,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .card-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.99rem;
       font-weight: 650;
       letter-spacing: -0.015em;
       line-height: 1.35;
@@ -303,7 +268,7 @@
       justify-content: space-between;
       gap: 0.75rem;
       margin-top: 0.35rem;
-      padding-top: 0.65rem;
+      padding-top: 0.6rem;
       border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
       font-size: 0.81rem;
     }
@@ -344,22 +309,19 @@
     footer {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 1.5rem 1.5rem 3rem;
+      padding: 1.4rem 1.5rem 2.8rem;
       border-top: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
+      justify-content: flex-end;
       font-size: 0.79rem;
       color: var(--ink-4);
     }
     footer a:hover { color: var(--ink-2); }
 
     @media (max-width: 780px) {
-      .shell { padding: 2rem 1rem 3.5rem; }
+      .shell { padding: 1.8rem 1rem 3.5rem; }
       .topbar-inner { padding: 0.65rem 1rem; }
       .grid { grid-template-columns: 1fr; }
-      .group-head { flex-direction: column; gap: 0.2rem; }
       .search-wrap { flex: 1 1 100%; max-width: none; }
     }
   </style>
@@ -371,7 +333,7 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1"/><rect x="2" y="9.5" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1"/></svg>
         </span>
-        <span>AI Infra 学习索引</span>
+        <span>AI Infra</span>
       </a>
       <div class="top-right">
         <a class="icon-btn" href="https://github.com/Seanium/ai-infra-learning-hub" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub">
@@ -386,24 +348,20 @@
   </header>
 
   <main class="shell">
-    <section class="masthead">
-      <div class="masthead-kicker">AI INFRASTRUCTURE · PARALLEL SYSTEMS</div>
-      <h1>AI 基础设施与并行系统学习索引</h1>
-      <p>覆盖并行计算机体系结构、GPU 内核编程、深度学习框架与编译栈、大规模预训练与推理引擎。可按领域或关键词快速筛选，双版本站点均提供精学版与完整译文版。</p>
-    </section>
+    <h1 class="page-title">AI Infra 学习索引</h1>
 
     <section class="controls" aria-label="领域筛选与搜索">
       <div class="tabs" id="domainTabs">
-        <button type="button" class="tab active" data-domain="all">全部<span class="tab-count"></span></button>
-        <button type="button" class="tab" data-domain="arch">体系结构<span class="tab-count"></span></button>
-        <button type="button" class="tab" data-domain="gpu">GPU 内核<span class="tab-count"></span></button>
-        <button type="button" class="tab" data-domain="compiler">框架与编译<span class="tab-count"></span></button>
-        <button type="button" class="tab" data-domain="training">预训练与扩展<span class="tab-count"></span></button>
-        <button type="button" class="tab" data-domain="inference">推理引擎<span class="tab-count"></span></button>
+        <button type="button" class="tab active" data-domain="all">全部</button>
+        <button type="button" class="tab" data-domain="arch">体系结构</button>
+        <button type="button" class="tab" data-domain="gpu">GPU 内核</button>
+        <button type="button" class="tab" data-domain="compiler">框架与编译</button>
+        <button type="button" class="tab" data-domain="training">预训练与扩展</button>
+        <button type="button" class="tab" data-domain="inference">推理引擎</button>
       </div>
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="筛选课程、主题或硬件..." />
+        <input type="search" id="searchInput" class="search-input" placeholder="搜索..." />
       </div>
     </section>
 
@@ -411,25 +369,24 @@
   </main>
 
   <footer>
-    <span>AI Infra 学习索引</span>
     <a href="https://github.com/Seanium" target="_blank" rel="noopener">github.com/Seanium</a>
   </footer>
 
   <script>
     const GROUPS = [
-      { id: 'arch',      num: '01', name: '并行体系结构与底层硬件', sub: '多核 SIMD、GPU 微架构、缓存一致性、片上互连与内存一致性模型' },
-      { id: 'gpu',       num: '02', name: 'GPU 内核编程', sub: 'CUDA 官方指南、Triton/Gluon、SGEMM 调优、TMA、WGMMA 与 Blackwell tcgen05' },
-      { id: 'compiler',  num: '03', name: '框架内核、编译与高效 AI', sub: '手写 Autograd 与 NDArray、TensorIR、模型压缩量化与全栈 ML 系统' },
-      { id: 'training',  num: '04', name: '大模型预训练与扩展', sub: 'Roofline 建模、5D 分布式并行、Scaling Laws 与端到端训练实践' },
-      { id: 'inference', num: '05', name: '大模型推理引擎', sub: 'vLLM V1、SGLang / RadixAttention 源码与大规模 Serving 调度' }
+      { id: 'arch',      num: '01', name: '并行体系结构与底层硬件' },
+      { id: 'gpu',       num: '02', name: 'GPU 内核编程' },
+      { id: 'compiler',  num: '03', name: '框架内核、编译与高效 AI' },
+      { id: 'training',  num: '04', name: '大模型预训练与扩展' },
+      { id: 'inference', num: '05', name: '大模型推理引擎' }
     ];
 
     const SITES = [
       {
         id: 'stanford-cs149-cn', group: 'arch',
         title: 'Stanford CS149: Parallel Computing',
-        meta: 'Stanford · Fall 2025/2026 · 25 节',
-        desc: '全 18 讲、4 套书面题与 5 套官方 Lab 源码，涵盖多核 SIMD/ISPC、异步 DAG 任务池、CUDA 渲染器、AWS Trainium2 NKI 与 2026 GPU Kernels。',
+        meta: 'Stanford · Fall 2025/2026',
+        desc: '多核 SIMD/ISPC、异步 DAG 任务池、CUDA 渲染器、缓存一致性、同步原语、AWS Trainium2 NKI 与 GPU 内核实验。',
         guide: 'https://seanium.github.io/stanford-cs149-cn/guide/',
         full: 'https://seanium.github.io/stanford-cs149-cn/',
         repo: 'https://github.com/Seanium/stanford-cs149-cn',
@@ -438,8 +395,8 @@
       {
         id: 'cmu-15418-2026-cn', group: 'arch',
         title: 'CMU 15-418 / 15-618: Parallel Computer Architecture',
-        meta: 'CMU · Fall 2026 · 24 节',
-        desc: '23 份秋季最新课件逐讲精研：乱序执行 ILP、监听与目录一致性、片上互连网络、无锁结构、事务内存、TLB Shootdown 与内存一致性模型。',
+        meta: 'CMU · Fall 2026',
+        desc: '乱序执行 ILP、监听与目录缓存一致性、片上互连网络、无锁数据结构、事务内存、TLB Shootdown 与内存一致性模型。',
         guide: 'https://seanium.github.io/cmu-15418-2026-cn/guide/',
         full: 'https://seanium.github.io/cmu-15418-2026-cn/',
         repo: 'https://github.com/Seanium/cmu-15418-2026-cn',
@@ -448,18 +405,18 @@
       {
         id: 'gpu-triton-puzzles-interactive', group: 'gpu',
         title: 'GPU Puzzles (CUDA) × Triton Puzzles',
-        meta: 'Sasha Rush · 26 题交互精解',
-        desc: 'CUDA 14 题与 Triton 12 题逐题剖析，配线程块与内存网格图解、越界掩码分析及参考代码，适合快速建立 GPU 分块编程直觉。',
+        meta: 'Sasha Rush',
+        desc: 'CUDA 与 Triton 分块编程练习：线程块映射、越界掩码、Shared Memory 归约、卷积、矩阵乘法与反向传播。',
         guide: 'https://seanium.github.io/gpu-triton-puzzles-interactive/',
         full: null,
         repo: 'https://github.com/Seanium/gpu-triton-puzzles-interactive',
-        kw: 'cuda triton puzzles入门 题解 shared memory'
+        kw: 'cuda triton puzzles shared memory'
       },
       {
         id: 'cuda-programming-guide-cn', group: 'gpu',
         title: 'NVIDIA CUDA Programming Guide',
-        meta: 'NVIDIA Docs · Part 1–5 · 48 节',
-        desc: '新版官方指南全 47 篇独立章节与 69 张原版架构图，覆盖 SIMT/Tile 内核、Streams/Graphs、Unified Memory、TMA、PDL、Green Contexts、CLC 与内存/执行模型。',
+        meta: 'NVIDIA Docs',
+        desc: 'SIMT/Tile 编程模型、Streams 与 CUDA Graphs、Unified Memory、TMA、PDL、Green Contexts、CLC、VMM 与 C++ 内存/执行模型。',
         guide: 'https://seanium.github.io/cuda-programming-guide-cn/guide/',
         full: 'https://seanium.github.io/cuda-programming-guide-cn/',
         repo: 'https://github.com/Seanium/cuda-programming-guide-cn',
@@ -468,8 +425,8 @@
       {
         id: 'triton-tutorials-cn', group: 'gpu',
         title: 'Triton & Gluon Official Tutorials',
-        meta: 'triton-lang/triton · 26 节',
-        desc: '官方全部 11 篇 Triton 核心教程与 14 篇 Gluon 底层方言教程，从 Vector Add、L2 Swizzle GEMM、FlashAttention 直达 TMA、WGMMA、tcgen05 与 2-CTA。',
+        meta: 'triton-lang/triton',
+        desc: 'Vector Add、Fused Softmax、L2 Swizzle GEMM、FlashAttention、Grouped/Persistent GEMM，以及 Gluon 的 TMA、WGMMA、tcgen05 与 2-CTA。',
         guide: 'https://seanium.github.io/triton-tutorials-cn/guide/',
         full: 'https://seanium.github.io/triton-tutorials-cn/',
         repo: 'https://github.com/Seanium/triton-tutorials-cn',
@@ -478,8 +435,8 @@
       {
         id: 'sgemm-cuda-cn', group: 'gpu',
         title: 'siboehm / SGEMM_CUDA',
-        meta: 'Simon Boehm · 12 Kernels · 11 节',
-        desc: '从 Naive CUDA 逐步优化至逼近 cuBLAS 的全部 12 个 SGEMM 内核逐行拆解：合并访存、SMEM 分块、寄存器分块、向量化加载与 Warptiling。',
+        meta: 'Simon Boehm',
+        desc: 'CUDA SGEMM 逐步调优：全局内存合并访问、Shared Memory 分块、1D/2D 寄存器分块、float4 向量化、Bank Conflict 消除与 Warptiling。',
         guide: 'https://seanium.github.io/sgemm-cuda-cn/guide/',
         full: 'https://seanium.github.io/sgemm-cuda-cn/',
         repo: 'https://github.com/Seanium/sgemm-cuda-cn',
@@ -488,8 +445,8 @@
       {
         id: 'gpu-mode-lectures-cn', group: 'gpu',
         title: 'GPU MODE Lectures',
-        meta: 'GPU MODE · 9 节',
-        desc: '社区内核工程讲座精编：PyTorch Profiler 性能剖析、CUDA/Triton 访存调优、FlashAttention、低比特量化内核与 torch.compile 代码生成。',
+        meta: 'GPU MODE',
+        desc: 'PyTorch Profiler 剖析、CUDA/Triton 访存优化、FlashAttention、低比特量化内核与 torch.compile 代码生成。',
         guide: 'https://seanium.github.io/gpu-mode-lectures-cn/guide/',
         full: 'https://seanium.github.io/gpu-mode-lectures-cn/',
         repo: 'https://github.com/Seanium/gpu-mode-lectures-cn',
@@ -498,8 +455,8 @@
       {
         id: 'mlc-modern-gpu-cn', group: 'gpu',
         title: 'MLC 2026: Modern GPU Programming for MLSys',
-        meta: 'MLC · 2026 · 20 节',
-        desc: '面向 NVIDIA Blackwell 世代的现代 GPU 编程教材：TIRx 语法与编译降级、TMA 异步拷贝、TMEM 张量内存、Warp Specialization、2-CTA GEMM 与 FlashAttention-4。',
+        meta: 'MLC · 2026',
+        desc: 'NVIDIA Blackwell 架构编程：TIRx 语法与编译降级、TMA 异步拷贝、TMEM 张量内存、Warp Specialization、2-CTA GEMM 与 FlashAttention-4。',
         guide: 'https://seanium.github.io/mlc-modern-gpu-cn/guide/',
         full: 'https://seanium.github.io/mlc-modern-gpu-cn/',
         repo: 'https://github.com/Seanium/mlc-modern-gpu-cn',
@@ -508,8 +465,8 @@
       {
         id: 'cmu-dlsys-2026-cn', group: 'compiler',
         title: 'CMU 10-414 / 10-714: Deep Learning Systems',
-        meta: 'CMU · Fall 2026 · 30 节',
-        desc: '全 24 讲与 5 套官方 needle 源码作业：反向自动微分、nn/optim 抽象、C++/CUDA Strided NDArray 后端、卷积 Im2col 与 ResNet/LSTM 实现。',
+        meta: 'CMU · Fall 2026',
+        desc: '反向自动微分、nn/optim 模块抽象、C++/CUDA Strided NDArray 后端、卷积 Im2col、ResNet/LSTM 与 needle 框架实现。',
         guide: 'https://seanium.github.io/cmu-dlsys-2026-cn/guide/',
         full: 'https://seanium.github.io/cmu-dlsys-2026-cn/',
         repo: 'https://github.com/Seanium/cmu-dlsys-2026-cn',
@@ -518,8 +475,8 @@
       {
         id: 'mlc-book-cn', group: 'compiler',
         title: 'MLC Classic: Machine Learning Compilation',
-        meta: 'MLC.ai · 12 节',
-        desc: '机器学习编译经典全 7 章及全部习题作业：IRModule、TensorIR 循环调度变换、自动程序优化、图级融合与 GPU 线程轴绑定。',
+        meta: 'MLC.ai',
+        desc: 'IRModule 抽象、TensorIR 循环调度变换、自动程序优化、计算图级融合、端到端模型执行与 GPU 线程轴绑定。',
         guide: 'https://seanium.github.io/mlc-book-cn/guide/',
         full: 'https://seanium.github.io/mlc-book-cn/',
         repo: 'https://github.com/Seanium/mlc-book-cn',
@@ -528,8 +485,8 @@
       {
         id: 'mit-65940-2026-cn', group: 'compiler',
         title: 'MIT 6.5940: TinyML & Efficient AI Computing',
-        meta: 'MIT HAN Lab · Fall 2026 · 22 节',
-        desc: '韩松教授秋季最新 20 讲与 Lab 1 源码：2:4 剪枝、PTQ/QAT/SmoothQuant/AWQ/QServe 量化、NAS/OFA、MCUNet、长上下文稀疏注意力与扩散加速。',
+        meta: 'MIT HAN Lab · Fall 2026',
+        desc: '2:4 结构化剪枝、PTQ/QAT/SmoothQuant/AWQ/QServe 量化、NAS/OFA、MCUNet、长上下文稀疏注意力与扩散模型加速。',
         guide: 'https://seanium.github.io/mit-65940-2026-cn/guide/',
         full: 'https://seanium.github.io/mit-65940-2026-cn/',
         repo: 'https://github.com/Seanium/mit-65940-2026-cn',
@@ -538,8 +495,8 @@
       {
         id: 'harvard-mlsysbook-cn', group: 'compiler',
         title: 'Harvard CS249r / MLSysBook',
-        meta: 'Harvard · Vol I + II · 34 节',
-        desc: '全书 33 章与 417 张原版架构图，横向贯通单机硬件、编译栈、数据流水线、分布式训练、Serving 部署与 MLOps 系统工程。',
+        meta: 'Harvard',
+        desc: 'AI 硬件、编译栈、数据流水线、分布式训练架构、模型压缩、Serving 部署、基准评测与 MLOps 系统工程。',
         guide: 'https://seanium.github.io/harvard-mlsysbook-cn/guide/',
         full: 'https://seanium.github.io/harvard-mlsysbook-cn/',
         repo: 'https://github.com/Seanium/harvard-mlsysbook-cn',
@@ -548,8 +505,8 @@
       {
         id: 'scaling-book-cn', group: 'training',
         title: 'Google DeepMind: How To Scale Your Model',
-        meta: 'Google DeepMind · 13 节',
-        desc: '从 Roofline 第一性原理推导大模型扩展规律：TPU/GPU 互连拓扑、张量 Sharding 通信代价、训练与推理显存/算力闭式分析与 Profiling。',
+        meta: 'Google DeepMind',
+        desc: 'Roofline 算力与带宽建模、TPU/GPU 互连拓扑、张量 Sharding 通信代价、训练与推理显存/算力分析及 Profiling。',
         guide: 'https://seanium.github.io/scaling-book-cn/guide/',
         full: 'https://seanium.github.io/scaling-book-cn/',
         repo: 'https://github.com/Seanium/scaling-book-cn',
@@ -558,8 +515,8 @@
       {
         id: 'ultrascale-playbook-cn', group: 'training',
         title: 'Hugging Face: The Ultra-Scale Playbook',
-        meta: 'Hugging Face · 10 节',
-        desc: '大规模集群预训练指南：单卡显存账本、DP 与 ZeRO-1/2/3、张量并行 TP、序列/上下文并行 SP/CP、1F1B 流水线并行与 MoE 专家并行。',
+        meta: 'Hugging Face',
+        desc: '显存账本分析、DP 与 ZeRO-1/2/3、张量并行 TP、序列/上下文并行 SP/CP、1F1B 流水线并行与 MoE 专家并行。',
         guide: 'https://seanium.github.io/ultrascale-playbook-cn/guide/',
         full: 'https://seanium.github.io/ultrascale-playbook-cn/',
         repo: 'https://github.com/Seanium/ultrascale-playbook-cn',
@@ -568,8 +525,8 @@
       {
         id: 'smol-training-playbook-cn', group: 'training',
         title: 'Hugging Face: The Smol Training Playbook',
-        meta: 'Hugging Face · SmolLM3 · 11 节',
-        desc: '复盘 SmolLM3 端到端训练工程决策并保留全部 90 个交互图表：架构消融、预训练数据配方与退火、长上下文扩展、SFT/DPO/GRPO 后训练。',
+        meta: 'Hugging Face · SmolLM3',
+        desc: '架构消融、预训练数据配方与退火、长上下文扩展、SFT/DPO/GRPO 后训练与 SmolLM3 训练工程实践。',
         guide: 'https://seanium.github.io/smol-training-playbook-cn/guide/',
         full: 'https://seanium.github.io/smol-training-playbook-cn/',
         repo: 'https://github.com/Seanium/smol-training-playbook-cn',
@@ -578,8 +535,8 @@
       {
         id: 'stanford-cs336-2026-cn', group: 'training',
         title: 'Stanford CS336: Language Modeling from Scratch',
-        meta: 'Stanford · Spring 2026 · 12 节',
-        desc: '从零实现语言模型全流程：分词、现代 Transformer 架构、GPU 内核与分布式系统优化、Chinchilla 缩放律、数据过滤与对齐训练。',
+        meta: 'Stanford · Spring 2026',
+        desc: 'BPE 分词、Transformer 架构与优化器、GPU 内核与分布式训练、Chinchilla 缩放律、预训练数据工程与对齐。',
         guide: 'https://seanium.github.io/stanford-cs336-2026-cn/guide/',
         full: 'https://seanium.github.io/stanford-cs336-2026-cn/',
         repo: 'https://github.com/Seanium/stanford-cs336-2026-cn',
@@ -588,8 +545,8 @@
       {
         id: 'nano-vllm-interactive', group: 'inference',
         title: 'Nano-vLLM → vLLM V1 源码精读',
-        meta: 'Nano-vLLM × vLLM V1 · 10 页',
-        desc: '拆解 1,200 行极简推理引擎源码，逐模块对应生产级 vLLM V1 架构：PagedAttention 显存池、前缀哈希缓存、Continuous Batching 与 CUDA Graphs。',
+        meta: 'Nano-vLLM × vLLM V1',
+        desc: 'PagedAttention 显存块管理、前缀哈希缓存、Continuous Batching、CUDA Graphs 与 vLLM V1 引擎架构对照。',
         guide: 'https://seanium.github.io/nano-vllm-interactive/',
         full: null,
         repo: 'https://github.com/Seanium/nano-vllm-interactive',
@@ -598,8 +555,8 @@
       {
         id: 'zero-to-sglang-interactive', group: 'inference',
         title: 'SGLang 推理引擎源码精学',
-        meta: 'zero-to-sglang × mini-sglang · 13 页',
-        desc: '结合真实源码拆解 RadixAttention 前缀树 KV 复用、零开销 CPU 调度器、Chunked Prefill、FlashInfer/Triton 算子集成与多卡分布式推理。',
+        meta: 'zero-to-sglang × mini-sglang',
+        desc: 'RadixAttention 前缀树 KV 复用、零开销 CPU 调度器、Chunked Prefill、FlashInfer/Triton 算子集成与多卡推理。',
         guide: 'https://seanium.github.io/zero-to-sglang-interactive/',
         full: null,
         repo: 'https://github.com/Seanium/zero-to-sglang-interactive',
@@ -608,8 +565,8 @@
       {
         id: 'stanford-cs349d-interactive', group: 'inference',
         title: 'Stanford CS349D: AI Inference Infrastructure',
-        meta: 'Stanford · Spring 2026 · 11 页',
-        desc: '聚焦前沿大模型推理基础设施：KV Cache 显存管理、Prefill/Decode 分离、投机解码、MoE 推理通信优化与多节点 SLO 感知调度。',
+        meta: 'Stanford · Spring 2026',
+        desc: 'KV Cache 显存管理、Prefill/Decode 分离、投机解码、MoE 推理通信优化与多节点 SLO 感知调度。',
         guide: 'https://seanium.github.io/stanford-cs349d-interactive/',
         full: null,
         repo: 'https://github.com/Seanium/stanford-cs349d-interactive',
@@ -621,7 +578,6 @@
     let activeDomain = 'all';
     let query = '';
 
-    // Theme
     (function () {
       const saved = localStorage.getItem(THEME_KEY);
       const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -658,7 +614,7 @@
       });
 
       if (!filtered.length) {
-        root.innerHTML = `<div class="empty">无匹配站点，请调整关键词或领域筛选。</div>`;
+        root.innerHTML = `<div class="empty">无匹配内容</div>`;
         return;
       }
 
@@ -666,25 +622,24 @@
         const items = filtered.filter(s => s.group === g.id);
         if (!items.length) return '';
         const cards = items.map(s => `
-            <article class="card" id="site-${s.id}">
-              <div class="card-meta">${s.meta}</div>
-              <h3 class="card-title">${s.title}</h3>
-              <p class="card-desc">${s.desc}</p>
-              <div class="card-foot">
-                <div class="links-main">
-                  <a class="link-primary" href="${s.guide}" target="_blank" rel="noopener">精学版 ↗</a>
-                  ${s.full ? `<a class="link-secondary" href="${s.full}" target="_blank" rel="noopener">译文版</a>` : ''}
-                </div>
-                <a class="link-repo" href="${s.repo}" target="_blank" rel="noopener">GitHub</a>
+          <article class="card" id="site-${s.id}">
+            <div class="card-meta">${s.meta}</div>
+            <h3 class="card-title">${s.title}</h3>
+            <p class="card-desc">${s.desc}</p>
+            <div class="card-foot">
+              <div class="links-main">
+                <a class="link-primary" href="${s.guide}" target="_blank" rel="noopener">精学版 ↗</a>
+                ${s.full ? `<a class="link-secondary" href="${s.full}" target="_blank" rel="noopener">译文版</a>` : ''}
               </div>
-            </article>
-          `).join('');
+              <a class="link-repo" href="${s.repo}" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+        `).join('');
 
         return `
           <section class="group">
             <div class="group-head">
               <h2 class="group-title"><span class="group-num">${g.num}</span>${g.name}</h2>
-              <span class="group-sub">${g.sub}</span>
             </div>
             <div class="grid">${cards}</div>
           </section>
@@ -693,13 +648,8 @@
     }
 
     document.querySelectorAll('#domainTabs .tab').forEach(tab => {
-      const dom = tab.dataset.domain;
-      const countEl = tab.querySelector('.tab-count');
-      if (countEl) {
-        countEl.textContent = dom === 'all' ? SITES.length : SITES.filter(s => s.group === dom).length;
-      }
       tab.addEventListener('click', () => {
-        activeDomain = dom;
+        activeDomain = tab.dataset.domain;
         syncTabs();
         renderCatalog();
       });
