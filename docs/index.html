@@ -238,6 +238,13 @@
       background: var(--bg-subtle);
     }
 
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
     .card-meta {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -245,6 +252,36 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.1rem;
+    }
+    .tag-chip {
+      border: 1px solid var(--line);
+      background: var(--bg-subtle);
+      color: var(--ink-3);
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 0.18rem 0.48rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: color 0.14s, border-color 0.14s, background-color 0.14s;
+    }
+    .tag-chip:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: var(--bg-hover);
+    }
+    .tag-chip.active {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+      font-weight: 600;
     }
     .card-title {
       margin: 0;
@@ -380,12 +417,13 @@
 
   <script>
     const GROUPS = [
-      { id: 'arch',      num: '01', name: '并行体系结构与底层硬件' },
-      { id: 'gpu',       num: '02', name: 'GPU 内核编程' },
-      { id: 'compiler',  num: '03', name: '框架内核、编译与高效 AI' },
-      { id: 'training',  num: '04', name: '大模型预训练与扩展' },
-      { id: 'inference', num: '05', name: '大模型推理引擎' }
+      { id: 'arch',      label: '体系结构' },
+      { id: 'gpu',       label: 'GPU 内核' },
+      { id: 'compiler',  label: '框架与编译' },
+      { id: 'training',  label: '预训练与扩展' },
+      { id: 'inference', label: '推理引擎' }
     ];
+    const GROUP_LABEL = Object.fromEntries(GROUPS.map(g => [g.id, g.label]));
 
     const SITES = [
       {
@@ -433,7 +471,7 @@
         kw: 'cuda nvidia simt tile graphs unified memory tma pdl green contexts clc nvcc ptx memory model'
       },
       {
-        id: 'triton-tutorials-cn', group: 'gpu',
+        id: 'triton-tutorials-cn', group: 'gpu', groups: ['gpu', 'compiler'],
         title: 'Triton & Gluon Official Tutorials',
         meta: 'triton-lang/triton',
         intro: 'Triton 官方算子编程与底层 Gluon 方言实战教程，按由浅入深的代码案例展示如何写出逼近硬件峰值的融合 GPU 算子。',
@@ -466,7 +504,7 @@
         kw: 'profiler pytorch triton cuda torch.compile quantization cute sass flashattention gluon metal rocm nccl mirage thunderkittens lean ptx'
       },
       {
-        id: 'mlc-modern-gpu-cn', group: 'gpu',
+        id: 'mlc-modern-gpu-cn', group: 'gpu', groups: ['gpu', 'compiler'],
         title: 'MLC 2026: Modern GPU Programming for MLSys',
         meta: 'MLC · 2026',
         intro: '陈天奇团队推出的新一代现代 GPU 编程课程，面向 NVIDIA Blackwell 硬件特性，系统讲授基于编译器原语构建前沿 Tensor Core 算子。',
@@ -477,7 +515,7 @@
         kw: 'blackwell tirx tma tmem fa4 flashattention-4 2-cta'
       },
       {
-        id: 'cmu-dlsys-2026-cn', group: 'compiler',
+        id: 'cmu-dlsys-2026-cn', group: 'compiler', groups: ['compiler', 'gpu'],
         title: 'CMU 10-414 / 10-714: Deep Learning Systems',
         meta: 'CMU · Fall 2026',
         intro: '陈天奇与 Zico Kolter 开设的深度学习系统硬核实践课，指导学生从零亲手实现包含自动微分与 C++/CUDA 后端的深度学习框架 needle。',
@@ -521,7 +559,7 @@
         kw: 'mlsys book hardware compiler data mlops serving'
       },
       {
-        id: 'scaling-book-cn', group: 'training', groups: ['training', 'inference'],
+        id: 'scaling-book-cn', group: 'training', groups: ['training', 'arch', 'inference'],
         title: 'Google DeepMind: How To Scale Your Model',
         meta: 'Google DeepMind',
         intro: 'Google DeepMind 工程团队撰写的开源扩展指南，用第一性原理的 Roofline 与通信数学模型，系统拆解超大规模集群上的训练与推理瓶颈。',
@@ -543,7 +581,7 @@
         kw: '5d parallelism zero fsdp tp pp cp ep 1f1b moe'
       },
       {
-        id: 'smol-training-playbook-cn', group: 'training', groups: ['training', 'inference'],
+        id: 'smol-training-playbook-cn', group: 'training', groups: ['training'],
         title: 'Hugging Face: The Smol Training Playbook',
         meta: 'Hugging Face · SmolLM3',
         intro: '基于 SmolLM3 完整研发过程总结的大模型实战训练日志，毫无保留地复盘了从消融实验、数据配比到多阶段后训练的真实踩坑经验。',
@@ -647,7 +685,8 @@
       const filtered = SITES.filter(s => {
         if (activeDomain !== 'all' && !siteGroups(s).includes(activeDomain)) return false;
         if (!q) return true;
-        return `${s.title} ${s.meta} ${s.intro} ${s.topics} ${s.kw} ${s.id}`.toLowerCase().includes(q);
+        const tagText = siteGroups(s).map(g => GROUP_LABEL[g] || g).join(' ');
+        return `${s.title} ${s.meta} ${s.intro} ${s.topics} ${tagText} ${s.kw} ${s.id}`.toLowerCase().includes(q);
       });
 
       if (!filtered.length) {
@@ -655,14 +694,18 @@
         return;
       }
 
-      const activeGroups = activeDomain === 'all' ? GROUPS : GROUPS.filter(g => g.id === activeDomain);
-      root.innerHTML = activeGroups.map(g => {
-        const items = filtered.filter(s => activeDomain === 'all' ? s.group === g.id : siteGroups(s).includes(g.id));
-        if (!items.length) return '';
-        const cards = items.map(s => `
+      const cards = filtered.map(s => {
+        const tagsHtml = siteGroups(s).map(gid => {
+          const isAct = activeDomain === gid;
+          return `<button type="button" class="tag-chip${isAct ? ' active' : ''}" data-tag="${gid}">${GROUP_LABEL[gid] || gid}</button>`;
+        }).join('');
+        return `
           <article class="card" id="site-${s.id}">
-            <div class="card-meta">${s.meta}</div>
+            <div class="card-top">
+              <div class="card-meta">${s.meta}</div>
+            </div>
             <h3 class="card-title">${s.title}</h3>
+            <div class="card-tags">${tagsHtml}</div>
             <p class="card-intro">${s.intro}</p>
             <p class="card-topics">涵盖：${s.topics}</p>
             <div class="card-foot">
@@ -673,17 +716,18 @@
               <a class="link-repo" href="${s.repo}" target="_blank" rel="noopener">GitHub</a>
             </div>
           </article>
-        `).join('');
-
-        return `
-          <section class="group">
-            <div class="group-head">
-              <h2 class="group-title"><span class="group-num">${g.num}</span>${g.name}</h2>
-            </div>
-            <div class="grid">${cards}</div>
-          </section>
         `;
       }).join('');
+
+      root.innerHTML = `<div class="grid">${cards}</div>`;
+      root.querySelectorAll('.tag-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.tag;
+          activeDomain = (activeDomain === next) ? 'all' : next;
+          syncTabs();
+          renderCatalog();
+        });
+      });
     }
 
     document.querySelectorAll('#domainTabs .tab').forEach(tab => {
