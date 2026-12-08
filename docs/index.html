@@ -690,7 +690,10 @@
       });
 
       if (!filtered.length) {
-        root.innerHTML = `<div class="empty">无匹配内容</div>`;
+        const safeQ = q.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        root.innerHTML = `<div class="empty">无匹配课程${q ? `<div style="margin-top:0.65rem;"><button type="button" class="tag-chip active" id="fallbackFullSearch">在全站正文中全文搜索「${safeQ}」→</button></div>` : ''}</div>`;
+        const fb = document.getElementById('fallbackFullSearch');
+        if (fb) fb.addEventListener('click', () => window.openAiInfraSearch && window.openAiInfraSearch(query));
         return;
       }
 
@@ -745,5 +748,6 @@
 
     renderCatalog();
   </script>
+  <script src="./assets/global-search.js" defer></script>
 </body>
 </html>
