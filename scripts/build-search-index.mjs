@@ -116,9 +116,12 @@ async function main() {
 <html lang="zh-CN">
 <head><meta charset="UTF-8"><title>${escapeAttr(parts.title)}</title></head>
 <body>
-  <main data-pagefind-body
-        data-pagefind-meta="course:${escapeAttr(course.name)}, edition:${escapeAttr(edition)}, repo:${escapeAttr(course.id)}"
-        data-pagefind-filter="课程:${escapeAttr(course.name)}, 版本:${escapeAttr(edition)}">
+  <main data-pagefind-body>
+    <meta data-pagefind-meta="course[content]" content="${escapeAttr(course.name)}" />
+    <meta data-pagefind-meta="edition[content]" content="${escapeAttr(edition)}" />
+    <meta data-pagefind-meta="repo[content]" content="${escapeAttr(course.id)}" />
+    <meta data-pagefind-filter="课程[content]" content="${escapeAttr(course.name)}" />
+    <meta data-pagefind-filter="版本[content]" content="${escapeAttr(edition)}" />
     <h1 data-pagefind-meta="title">${escapeAttr(parts.title)}</h1>
     ${parts.subtitle ? `<p>${escapeAttr(parts.subtitle)}</p>` : ''}
     ${parts.body}
